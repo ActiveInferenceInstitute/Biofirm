@@ -122,7 +122,7 @@ The controller's generative model is specified in Generalized Notation Notation
 [`models/biofirm_ecosystem_variable.gnn.md`](models/biofirm_ecosystem_variable.gnn.md).
 [`models/README.md`](models/README.md) records the declared structure, the
 loader and drift guard in `src/biofirm/gnn.py`, and the pinned upstream
-revision (GNN v5.1.0, commit `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`, also in
+revision (GNN v5.2.0, commit `a9ab7fd5e9f7f64bc491de566c2dcf7f92aa5749`, also in
 [`.github/gnn-pin.json`](.github/gnn-pin.json)). The shared `gnn.importers`
 reader in `./run.sh gnn` validates that pin, its pointer and the specification
 with the pinned parser. `tests/test_gnn.py` checks the specification against the
@@ -131,7 +131,7 @@ odd `observation_bins` values, and re-validates it with the pinned upstream
 parser from a clean export of that revision.
 
 For new model work, start from the upstream [framework integration
-guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf/docs/gnn/integration/framework_integration_guide.md)
+guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/a9ab7fd5e9f7f64bc491de566c2dcf7f92aa5749/docs/gnn/integration/framework_integration_guide.md)
 and the [downstream adoption
 guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/1f3abb56e25886dfa6ddc49c76af7b723941485a/docs/gnn/integration/downstream_adoption.md).
 A related Active Inference Institute repository is
