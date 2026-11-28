@@ -35,8 +35,8 @@ The canonical pin file is
 `gnn-importer-pin/v1`:
 
 - Repository: `ActiveInferenceInstitute/Generalized_Notation_Notation`
-- Tag: `v5.1.0`
-- Revision: `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`
+- Tag: `v5.2.0`
+- Revision: `a9ab7fd5e9f7f64bc491de566c2dcf7f92aa5749`
 - Schema: `gnn-importer-pin/v1`
 - Recorded: `2026-11-12`
 - Specification files: `models/biofirm_ecosystem_variable.gnn.md`
@@ -111,7 +111,7 @@ stay at the newest GNN release. Re-validate with the pinned parser:
 ```bash
 # from this repository; <gnn-checkout> is the sibling checkout or $GNN_CHECKOUT
 export_dir=$(mktemp -d)
-git -C <gnn-checkout> archive 75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf src/gnn pyproject.toml \
+git -C <gnn-checkout> archive a9ab7fd5e9f7f64bc491de566c2dcf7f92aa5749 src/gnn pyproject.toml \
   | tar -x -C "$export_dir"
 PYTHONPATH="$export_dir/src" <gnn-checkout>/.venv/bin/python -m gnn.cli validate \
   models/biofirm_ecosystem_variable.gnn.md --strict

@@ -90,8 +90,8 @@ Generated or derived artefacts are never committed:
   odd bin counts 3, 5, 7 and 9. Editing the spec or the matrices without the
   other fails the suite. See [models/AGENTS.md](models/AGENTS.md).
 - [.github/gnn-pin.json](.github/gnn-pin.json) is the canonical pin file (schema
-  `gnn-importer-pin/v1`) and records tag `v5.1.0` at revision
-  `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`. The shared `gnn.importers` reader
+  `gnn-importer-pin/v1`) and records tag `v5.2.0` at revision
+  `a9ab7fd5e9f7f64bc491de566c2dcf7f92aa5749`. The shared `gnn.importers` reader
   in `./run.sh gnn` validates it; `./run.sh gnn` also fails when the tag does
   not dereference to the recorded revision.
 - [.gitleaksignore](.gitleaksignore) holds exact historical findings only. CI
