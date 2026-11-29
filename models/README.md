@@ -59,9 +59,9 @@ re-checked on every push and pull request.
   `https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git`
 - Canonical pin file: [`../.github/gnn-pin.json`](../.github/gnn-pin.json),
   schema `gnn-importer-pin/v1`
-- Pinned tag: `v5.2.0`
-- Pinned revision: `4a7cccce6d4d7cb483f00323ec5cdd79300f3464` (the commit the
-  `v5.2.0` tag dereferences to)
+- Pinned tag: `v5.2.1`
+- Pinned revision: `c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca` (the commit the
+  `v5.2.1` tag dereferences to)
 - Upstream version: `5.1.0`
 - Recorded in the pin file: `2026-11-28`
 
@@ -70,7 +70,7 @@ Re-validation runs the pinned upstream validator against this specification:
 ```bash
 # from this repository; <gnn-checkout> is the sibling checkout or $GNN_CHECKOUT
 export_dir=$(mktemp -d)
-git -C <gnn-checkout> archive 4a7cccce6d4d7cb483f00323ec5cdd79300f3464 src/gnn pyproject.toml \
+git -C <gnn-checkout> archive c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca src/gnn pyproject.toml \
   | tar -x -C "$export_dir"
 PYTHONPATH="$export_dir/src" <gnn-checkout>/.venv/bin/python -m gnn.cli validate \
   models/biofirm_ecosystem_variable.gnn.md --strict
@@ -79,7 +79,7 @@ PYTHONPATH="$export_dir/src" <gnn-checkout>/.venv/bin/python -m gnn.cli validate
 `tests/test_gnn.py` performs exactly this validation, and the syntax authority
 is `docs/gnn/reference/gnn_syntax.md` in that checkout. For new integrations,
 start from the upstream [Framework Integration
-Guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/4a7cccce6d4d7cb483f00323ec5cdd79300f3464/docs/gnn/integration/framework_integration_guide.md)
+Guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca/docs/gnn/integration/framework_integration_guide.md)
 and the [downstream adoption
 guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/1f3abb56e25886dfa6ddc49c76af7b723941485a/docs/gnn/integration/downstream_adoption.md).
 
