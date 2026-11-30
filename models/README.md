@@ -55,29 +55,17 @@ re-checked on every push and pull request.
 
 ## Upstream pin
 
-- Upstream repository:
-  `https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git`
-- Canonical pin file: [`../.github/gnn-pin.json`](../.github/gnn-pin.json),
-  schema `gnn-importer-pin/v1`
-- Pinned tag: `v5.3.0`
-- Pinned revision: `8db7dab691a9707854f7aa9622b3e2c269383332` (the commit the
-  `v5.3.0` tag dereferences to)
-- Upstream version: `5.1.0`
-- Recorded in the pin file: `2026-11-28`
-
-Re-validation runs the pinned upstream validator against this specification:
+The [canonical pin](../.github/gnn-pin.json) records the GNN release tag, exact
+source revision, distribution version, and recording date. Revalidate the
+pin and this specification from the Biofirm repository root:
 
 ```bash
-# from this repository; <gnn-checkout> is the sibling checkout or $GNN_CHECKOUT
-export_dir=$(mktemp -d)
-git -C <gnn-checkout> archive 8db7dab691a9707854f7aa9622b3e2c269383332 src/gnn pyproject.toml \
-  | tar -x -C "$export_dir"
-PYTHONPATH="$export_dir/src" <gnn-checkout>/.venv/bin/python -m gnn.cli validate \
-  models/biofirm_ecosystem_variable.gnn.md --strict
+./run.sh gnn
 ```
 
-`tests/test_gnn.py` performs exactly this validation, and the syntax authority
-is `docs/gnn/reference/gnn_syntax.md` in that checkout. For new integrations,
+The gate runs the shared reader and `tests/test_gnn.py` against a clean export
+of the recorded revision. See the [GNN job and source contract](../.github/GNN.md)
+for checkout selection and validation scope. For new integrations,
 start from the upstream [Framework Integration
 Guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/8db7dab691a9707854f7aa9622b3e2c269383332/docs/gnn/integration/framework_integration_guide.md)
 and the [downstream adoption
