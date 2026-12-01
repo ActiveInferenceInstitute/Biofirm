@@ -191,6 +191,10 @@ migration notes. The public package exports stable configuration, simulation,
 data-validation, and comparison entry points; internal modules remain
 implementation details.
 
+## License
+
+Biofirm is released under the [MIT License](LICENSE).
+
 ## InstituteOS sidecar
 
 This repository carries a committed [`.aii/`](.aii/README.md) sidecar with curated
