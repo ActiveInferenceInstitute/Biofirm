@@ -38,13 +38,14 @@ The canonical pin file is
 - Tag: `v5.4.0`
 - Revision: `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`
 - Schema: `gnn-importer-pin/v1`
-- Recorded: `2026-11-12`
 - Specification files: `models/biofirm_ecosystem_variable.gnn.md`
 
 The pin is read by the shared reader — `gnn.importers`, shipped in the pinned
-revision — which the `gnn` arm runs from a clean export of that revision:
+revision. Run the repository's authored gate from the Biofirm project root.
+Prepare the locked environment once per checkout.
 
 ```bash
+./run.sh sync
 ./run.sh gnn
 ```
 
@@ -63,10 +64,9 @@ That validates the pin's shape and repository, the pointer
 syntax, with the parser the pin names. `tests/test_gnn.py` then runs in the same
 export.
 
-CI runs this in the job keyed `gnn-conformance`, displayed as
-`gnn conformance (pinned)`, so the pin is re-checked on every push and pull
-request. The pointer is the short record of what that job parses and what it
-does not cover.
+The workflow defines this check for pushes and pull requests in the job keyed
+`gnn-conformance`, displayed as `gnn conformance (pinned)`. The pointer records
+which specification the job parses.
 
 Measured arm times, the test count and the coverage total live in
 [gate.md](../gate.md), which [`../tools/gate_report.py`](../../tools/gate_report.py)
@@ -97,8 +97,8 @@ completed in that change:
 - Nothing is vendored: no copy of `importers.py`, no newer reader overlaid on an
   older parser.
 
-This repository has no manuscript producer, so the contract's
-`gnn.importers.importer_variables` step does not apply here.
+Follow the separate [Template render instructions](../manuscript/README.md) to
+build and validate Biofirm's manuscript.
 
 ## Editing rules
 
@@ -106,16 +106,9 @@ Editing the specification or the matrices without the other fails
 `tests/test_gnn.py`. A spec change requires the matching change in
 [`../src/biofirm/gnn.py`](../../src/biofirm/gnn.py) invariants and the
 [`../src/biofirm/pymdp.py`](../../src/biofirm/pymdp.py) matrices, and the pin must
-stay at the newest GNN release. Re-validate with the pinned parser:
-
-```bash
-# from this repository; <gnn-checkout> is the sibling checkout or $GNN_CHECKOUT
-export_dir=$(mktemp -d)
-git -C <gnn-checkout> archive e2bba8ae2bb5c656558a59cfa5927229f3f4e436 src/gnn pyproject.toml \
-  | tar -x -C "$export_dir"
-PYTHONPATH="$export_dir/src" <gnn-checkout>/.venv/bin/python -m gnn.cli validate \
-  models/biofirm_ecosystem_variable.gnn.md --strict
-```
+stay at the newest GNN release. Re-run the [GNN conformance arm](#pin) to check
+both the specification with the pinned parser and its matrix agreement with
+Biofirm's controller.
 
 ## Claim boundary
 
