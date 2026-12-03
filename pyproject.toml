@@ -82,4 +82,4 @@ testpaths = ["tests"]
 addopts = "-ra"
 
 [tool.bandit]
-exclude_dirs = ["tests", "Documentation/Notebooks"]
+exclude_dirs = ["tests", "docs/guides/notebooks"]

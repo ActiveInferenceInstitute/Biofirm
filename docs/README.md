@@ -42,7 +42,7 @@ data, or historical design material.
 - [Security](../SECURITY.md) — live-research safety boundaries and vulnerability
   reporting.
 - [Citation](../CITATION.cff) — machine-readable citation metadata.
-- [Package walkthrough notebook](../Documentation/Notebooks/ActInf_BioFirm_v_011.ipynb)
+- [Package walkthrough notebook](guides/notebooks/README.md)
   — seeded offline walkthrough, executed in the test suite.
 
 ## Authoritative source data
