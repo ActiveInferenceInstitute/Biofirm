@@ -1,4 +1,4 @@
-# `Documentation/Notebooks/`
+# Biofirm walkthrough notebook
 
 One notebook: [ActInf_BioFirm_v_011.ipynb](ActInf_BioFirm_v_011.ipynb).
 
