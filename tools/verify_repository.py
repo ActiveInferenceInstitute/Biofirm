@@ -68,7 +68,7 @@ def main() -> int:
     except ValueError as exc:
         print(f"source data validation failed: {exc}", file=sys.stderr)
         return 1
-    for notebook in (ROOT / "Documentation" / "Notebooks").glob("*.ipynb"):
+    for notebook in (ROOT / "docs" / "guides" / "notebooks").glob("*.ipynb"):
         try:
             import nbformat
 

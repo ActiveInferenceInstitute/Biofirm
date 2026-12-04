@@ -7,7 +7,7 @@ import nbformat
 
 def test_walkthrough_notebook_executes_offline() -> None:
     notebook_path = (
-        Path(__file__).parents[1] / "Documentation" / "Notebooks" / "ActInf_BioFirm_v_011.ipynb"
+        Path(__file__).parents[1] / "docs" / "guides" / "notebooks" / "ActInf_BioFirm_v_011.ipynb"
     )
     notebook = nbformat.read(notebook_path, as_version=4)
     namespace: dict[str, object] = {}

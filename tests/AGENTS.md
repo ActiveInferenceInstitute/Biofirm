@@ -13,7 +13,7 @@
   export. Do not weaken either branch. The file does not read the pin: the
   shared `gnn.importers` reader in the `gnn` arm owns the pin and pointer.
 - `test_notebook.py` executes
-  [../Documentation/Notebooks/ActInf_BioFirm_v_011.ipynb](../Documentation/Notebooks/ActInf_BioFirm_v_011.ipynb)
+  [../docs/guides/notebooks/ActInf_BioFirm_v_011.ipynb](../docs/guides/notebooks/ActInf_BioFirm_v_011.ipynb)
   and asserts 10 steps and 11 records. A notebook edit that changes the run
   shape must update the assertions.
 - Bandit excludes this directory, but credential patterns are still scanned by

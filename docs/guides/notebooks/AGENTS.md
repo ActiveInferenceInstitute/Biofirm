@@ -1,4 +1,4 @@
-# AGENTS.md — `Documentation/Notebooks/`
+# AGENTS.md — Notebook guides
 
 - The notebook must run offline with no shell or magic commands. A cell line
   starting with `!` or `%` fails `tools/verify_repository.py` and
@@ -11,5 +11,5 @@
 - Notebooks are hand-written, not generated. Clear outputs before committing so
   the diff shows only source changes.
 - A new notebook needs its own entry in
-  [../../docs/documentation-index.md](../../docs/documentation-index.md) and, if the test
+  [the documentation index](../../documentation-index.md) and, if the test
   suite should execute it, a test that does so.

@@ -109,7 +109,7 @@ Generated or derived artefacts are never committed:
   committing `uv.lock` fails `uv lock --check` in the install step. Run
   `uv lock` after every pin change. Never commit `requirements.lock`.
 - `mypy` is strict and scoped to `src/biofirm`; `ruff` covers `src`, `tests` and
-  `tools`; `bandit` excludes `tests` and `Documentation/Notebooks`.
+  `tools`; `bandit` excludes `tests` and `docs/guides/notebooks`.
 - The coverage floor is 90%. New behavior lands with tests.
 - Source data under `One_Earth/` and `Bio_Perplexity/` is authoritative input,
   not generated output. Regenerating or editing it changes what
@@ -128,7 +128,6 @@ README on the repository homepage. Directory guides: [.github/](.github/WORKFLOW
 [.aii/](.aii/README.md), [src/](src/README.md), [src/biofirm/](src/biofirm/README.md),
 [src/biofirm/data/](src/biofirm/data/README.md), [tests/](tests/README.md),
 [tools/](tools/README.md), [models/](models/README.md), [docs/](docs/README.md),
-[Documentation/](Documentation/README.md),
-[Documentation/Notebooks/](Documentation/Notebooks/README.md),
+[Notebook guides](docs/guides/notebooks/README.md),
 [Bio_Perplexity/](Bio_Perplexity/README.md), [One_Earth/](One_Earth/README.md),
 [Stream/](Stream/README.md).
