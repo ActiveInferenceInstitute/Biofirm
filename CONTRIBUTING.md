@@ -28,16 +28,16 @@ python -m pip install -e ".[dev,analysis,visualization,documents]"
 The runtime dependencies in `pyproject.toml` are exact pins, and the committed
 `uv.lock` carries the hashes CI verifies with `uv lock --check`. The hashed
 requirements export is derived from the lock at run time and is not committed.
-The pins below were qualified while Python 3.11 was supported. The 3.12 floor
-now admits the newer `numpy` and `jax` releases; raising those pins is a
-separate change that must pass `./run.sh gate` on every CI interpreter:
+Under the Python 3.12 floor every runtime pin can follow the current release;
+Dependabot proposes each bump, and a bump lands only after the local gate
+passes. The pins as of 2026-12-06 (`pyproject.toml` is authoritative):
 
-| Pin | Newest release | Why the pin stops there |
-| --- | --- | --- |
-| `numpy==2.4.6` | 2.5.4 | `numpy` 2.5.x requires Python >= 3.12. |
-| `jax==0.10.2` | 0.12.0.1 | `jax` 0.11.0 requires Python >= 3.12. |
-| `requests==2.34.2` | 2.34.2 | Current release. |
-| `inferactively-pymdp==1.0.5` | 1.0.5 | Current release. |
+| Pin | Note |
+| --- | --- |
+| `numpy==2.5.5` | 2.5.x requires Python >= 3.12, which the floor now admits. |
+| `jax==0.12.1` | 0.11.0 and later require Python >= 3.12. |
+| `requests==2.34.2` | |
+| `inferactively-pymdp==1.0.5` | |
 
 Recheck a pin by widening its specifier temporarily, letting the resolver
 report what it reaches under each supported Python, and restoring the pin:

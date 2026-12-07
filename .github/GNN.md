@@ -3,8 +3,8 @@
 `gnn conformance (pinned)` is the display name of the job keyed
 `gnn-conformance` in `.github/workflows/ci.yml`. It reads the canonical pin file
 `.github/gnn-pin.json` (schema `gnn-importer-pin/v1`), which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.4.0`
-(`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`).
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
+(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`).
 
 The job fetches that revision into its own checkout with its own interpreter,
 exports its `src` tree, and then runs the shared `gnn.importers` reader shipped

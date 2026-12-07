@@ -4,6 +4,12 @@ One workflow: [ci.yml](ci.yml), named `biofirm-ci`. It runs on every push and
 every pull request and calls arms of [`../../run.sh`](../../run.sh); no command
 is written twice, and a local `./run.sh ...` run executes what CI executes.
 
+**Hosted CI is currently unavailable.** GitHub Actions is turned off for the
+ActiveInferenceInstitute organization, so this workflow does not run and a
+hosted run is not evidence. The evidence for a change is a local
+`./run.sh all` (the whole gate in CI order). The workflow stays as the
+contract for when hosted CI returns.
+
 Every job sets `BIOFIRM_PYTHON`, installs uv and CPython through the pinned
 composite action
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`,
