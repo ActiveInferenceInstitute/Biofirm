@@ -210,11 +210,11 @@ before it is added.
   criteria exists; the experimental `graph` interface already enforces the
   `experimental` label and descriptive-only framing. Blocked on that dataset
   (external); no owner in this repository.
-- **BF-025 — Python 3.12-only floor.** Floor adopted 2026-11-16:
+- **BF-025 — Python 3.12-only floor.** Done. Floor adopted 2026-11-16:
   `requires-python` is `>=3.12` (the `<3.13` cap is dropped), the 3.11 matrix
-  leg is gone and CI tests 3.12, 3.13 and 3.14. Remaining: raise BF-020's
-  `numpy` (2.5.x) and `jax` (>= 0.11.0) pins, which the new floor admits, in a
-  separate change gated on every CI interpreter.
+  leg is gone and CI tests 3.12, 3.13 and 3.14. The `numpy` and `jax` pins the
+  floor admits were raised by Dependabot (`a786740` numpy 2.5.5, `c6c9dc7` jax
+  0.12.1); `CONTRIBUTING.md` lists the current pins.
 
 ## Documentation review (2026-08-02)
 
@@ -262,7 +262,9 @@ guide; Major = large doc system overhaul or cross-cutting refactor.
 - Rewriting the speculative `Stream/` and historical `One_Earth/` prose —
   deferred by design; those documents are intentionally labelled historical
   (owner: maintainer; no external dependency).
-- GitHub-hosted CI evidence — GitHub Actions is billing-locked org-wide, so no
+- GitHub-hosted CI evidence — decided 2026-12-06: stay local-only until the
+  org restores Actions; the workflow docs and `ci.yml` header now say so and
+  name `./run.sh all`. GitHub Actions is billing-locked org-wide, so no
   hosted run exists for any job in `ci.yml`; a hosted run must not be treated
   as evidence. Every gated check is reproducible locally as an arm of
   `./run.sh`, and that local evidence is the only current evidence. Not done
