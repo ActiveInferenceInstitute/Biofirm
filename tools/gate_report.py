@@ -341,8 +341,12 @@ def write() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--check", action="store_true", help="verify docs/gate.md is current; do not re-time"
+    )
+    mode.add_argument(
+        "--write", action="store_true", help="re-time every arm and rewrite docs/gate.md (default)"
     )
     arguments = parser.parse_args(argv)
     return check() if arguments.check else write()
