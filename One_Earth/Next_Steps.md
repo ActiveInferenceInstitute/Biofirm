@@ -552,7 +552,7 @@ This campaign will focus on identifying optimal plants for creating pollinator m
    - Cons: More development time, higher cost
 
 2. **Customized SaaS Solution**
-   - Options: SurveyPlanet, MakeForms, Coda
+   - Options: SurveyPlanet, MakeForms, Superhuman Docs
    - Pros: Faster implementation, built-in analytics
    - Cons: Limited customization, potential integration challenges
 
@@ -752,7 +752,7 @@ This campaign will focus on identifying optimal plants for creating pollinator m
 
 ### Alternative Cost Model
 1. **SaaS-First Approach**
-   - Leverage existing platforms (Coda, SurveyPlanet)
+   - Leverage existing platforms (Superhuman Docs, SurveyPlanet)
    - Development costs: $10,000-15,000
    - Higher ongoing subscription costs: $3,000-5,000/year
    - Limited customization but faster implementation
