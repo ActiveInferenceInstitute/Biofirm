@@ -47,7 +47,7 @@
 | `docs/documentation-index.md` | `doc` | Repository-wide documentation index. |
 | `CONFIGURATION.md` | `doc` | Field-by-field configuration reference. |
 | `models` | `doc` | GNN model specification and pinned upstream revision. |
-| `Documentation` | `doc` | Package walkthrough notebook. |
+| `docs/guides/notebooks/ActInf_BioFirm_v_011.ipynb` | `doc` | Package walkthrough notebook. |
 | `tools` | `code` | Repository verification gate. |
 | `pyproject.toml` | `code` | Python package configuration. |
 | `src` | `code` | Source tree. |
