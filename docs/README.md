@@ -70,3 +70,11 @@ automatically), and must be registered in
 ## Manuscript
 
 [Paper source and template render instructions](manuscript/README.md).
+
+## What changed because the controller acted?
+
+Map a named ecological variable to its bounds in the
+[simulation methods](manuscript/02_methods.md). Compare the
+[reported trajectories](manuscript/03_results.md) under matched disturbances and
+initial states. Keep the control action, environmental response and measured deviation
+as distinct time series.
