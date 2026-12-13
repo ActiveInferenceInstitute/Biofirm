@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 950" width="1120" height="950" role="img" font-family="Helvetica, Arial, sans-serif"><title>Where the constraint takes effect</title><desc>An illustrative bounded state transition combines the present state, drift, interactions, control and noise before a final clipping step.</desc>
+<rect x="0" y="0" width="1120" height="950" fill="#141414" stroke="none" stroke-width="1"/>
+<rect x="54" y="57" width="13" height="13" fill="#ff675d" stroke="none" stroke-width="1"/>
+<text x="84.00" y="74.00" font-size="25" font-weight="700" text-anchor="start" fill="#ff675d">ECOSYSTEM CONTROL</text>
+<text x="50.00" y="145.00" font-size="49" font-weight="700" text-anchor="start" fill="#ffffff">Where the constraint takes effect</text>
+<path d="M54.00 185.00 L1066.00 185.00" stroke="#444444" fill="none" stroke-width="2" />
+<path d="M115.00 625.00 L1066.00 625.00" stroke="#444444" fill="none" stroke-width="2" />
+<text x="95.00" y="634.00" font-size="23" font-weight="400" text-anchor="end" fill="#c4c4c4">0</text>
+<path d="M115.00 470.00 L1066.00 470.00" stroke="#444444" fill="none" stroke-width="2" />
+<text x="95.00" y="479.00" font-size="23" font-weight="400" text-anchor="end" fill="#c4c4c4">0.5</text>
+<path d="M115.00 315.00 L1066.00 315.00" stroke="#ff675d" fill="none" stroke-width="2" />
+<text x="95.00" y="324.00" font-size="23" font-weight="400" text-anchor="end" fill="#c4c4c4">1</text>
+<rect x="143" y="476.20000000000005" width="100" height="148.79999999999995" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<text x="193.00" y="458.20" font-size="24" font-weight="700" text-anchor="middle" fill="#eeeeee">0.48</text>
+<text x="193.00" y="686.00" font-size="24" font-weight="400" text-anchor="middle" fill="#c4c4c4">Initial</text>
+<path d="M243.00 476.20 L300.00 476.20" stroke="#c4c4c4" fill="none" stroke-width="2" />
+<rect x="300" y="439.0" width="100" height="37.200000000000045" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<text x="350.00" y="421.00" font-size="24" font-weight="700" text-anchor="middle" fill="#eeeeee">+0.12</text>
+<text x="350.00" y="686.00" font-size="24" font-weight="400" text-anchor="middle" fill="#c4c4c4">Trend</text>
+<path d="M400.00 439.00 L457.00 439.00" stroke="#c4c4c4" fill="none" stroke-width="2" />
+<rect x="457" y="439.0" width="100" height="27.899999999999977" fill="#999" stroke="none" stroke-width="1"/>
+<text x="507.00" y="421.00" font-size="24" font-weight="700" text-anchor="middle" fill="#eeeeee">-0.09</text>
+<text x="507.00" y="686.00" font-size="24" font-weight="400" text-anchor="middle" fill="#c4c4c4">Effects</text>
+<path d="M557.00 466.90 L614.00 466.90" stroke="#c4c4c4" fill="none" stroke-width="2" />
+<rect x="614" y="355.3" width="100" height="111.59999999999997" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<text x="664.00" y="337.30" font-size="24" font-weight="700" text-anchor="middle" fill="#eeeeee">+0.36</text>
+<text x="664.00" y="686.00" font-size="24" font-weight="400" text-anchor="middle" fill="#c4c4c4">Control</text>
+<path d="M714.00 355.30 L771.00 355.30" stroke="#c4c4c4" fill="none" stroke-width="2" />
+<rect x="771" y="284.0" width="100" height="71.30000000000001" fill="#eeeeee" stroke="none" stroke-width="1"/>
+<text x="821.00" y="266.00" font-size="24" font-weight="700" text-anchor="middle" fill="#eeeeee">+0.23</text>
+<text x="821.00" y="686.00" font-size="24" font-weight="400" text-anchor="middle" fill="#c4c4c4">Noise</text>
+<path d="M871.00 284.00 L928.00 284.00" stroke="#c4c4c4" fill="none" stroke-width="2" />
+<rect x="928" y="315.0" width="100" height="310.0" fill="#ff675d" stroke="none" stroke-width="1"/>
+<text x="978.00" y="297.00" font-size="24" font-weight="700" text-anchor="middle" fill="#eeeeee">1.00</text>
+<text x="978.00" y="686.00" font-size="24" font-weight="400" text-anchor="middle" fill="#c4c4c4">Clipped</text>
+<path d="M54.00 767.00 L1066.00 767.00" stroke="#444444" fill="none" stroke-width="2" />
+<text x="54.00" y="830.00" font-size="32" font-weight="700" text-anchor="start" fill="#ffffff">The raw update reaches 1.10. The stored state is 1.00.</text>
+<text x="54.00" y="886.00" font-size="26" font-weight="400" text-anchor="start" fill="#c4c4c4">Illustrative unit interval. Replay uses the same bounds and recorded inputs.</text>
+</svg>
