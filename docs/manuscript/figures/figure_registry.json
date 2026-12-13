@@ -1,0 +1,13 @@
+{
+  "figures": [
+    {
+      "caption": "Match the recorded configuration to its digest. Combine the recorded terms and clip to the bounds. Check each transition against its recorded next state.",
+      "filename": "steps.png",
+      "generated_by": "docs/manuscript/figures/steps.svg",
+      "label": "fig:opening-steps",
+      "metadata": {
+        "alt_text": "Match the recorded configuration to its digest. Combine the recorded terms and clip to the bounds. Check each transition against its recorded next state."
+      }
+    }
+  ]
+}
