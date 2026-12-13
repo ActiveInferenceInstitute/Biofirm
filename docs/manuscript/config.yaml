@@ -1,4 +1,9 @@
 paper:
+  frontmatter:
+    - front_steps.md
+  cover:
+    image: figures/cover.png
+    alt: "An illustrative bounded state transition combines the present state, drift, interactions, control and noise before a final clipping step."
   title: "Reproducible bounded ecosystem control with Biofirm"
   subtitle: "A software methods report on simulated dynamics and verifiable artifacts"
 
