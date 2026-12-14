@@ -4,31 +4,31 @@
     "aii-discrete-perception": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "SKILL.md": "d50dd8d9209479f116a1d7292b8031c463913de94291093ec7337e4c085d90af",
-      "references/shaded-disc.md": "076a5106c97525c6e98a73940ae3e92c94b87df7ab171ba82b0ce91e106cc201"
+      "references/shaded-disc.md": "d4609003409759a414e4840681c8b8e24e27ab6e6128445a5f511b29603c055c"
     },
     "aii-reproduce-artifact": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "SKILL.md": "eac04d59c71ed929b5ca07739c6e6625dea5a197543f0f3acd8b1f83ba42e02a",
       "UPSTREAM-LICENSE": "72f87c6cb562ffc6f870dc124d86b45ee0df5460e83fe8443d8e2ae65777e978",
       "references/computeference.md": "4d7a6766c6dd4551606e43f6974aab1eab7ebc12f4e4cd72da18e6333c488372",
-      "references/fep-evolution.md": "a7e9307090b1222594e0094960dd5482f2193996e68691d658a74366f33af98b",
+      "references/fep-evolution.md": "e5e68736c3c5cec060a4bced1a6a6de1f41943a54566e54d108d1369829b8265",
       "references/power.md": "415b6a36a9aa378aa37e5a70c7b7b5ec9bbd5720fdd68a83207ada2ac6886ef7",
       "references/step-by-step.md": "bff0374361488f5222f8529e7858531fbb4be7e8b6acac11e2ca58b82c84ec73"
     },
     "aii-run-ecological-control": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "SKILL.md": "159d5d93924acc621c8c9801094f2c721fab058995c5101b61ebeb5464e9d802",
-      "references/seeded-notebook.md": "fc21c2bca53585dfd4fe779edf4fd2c996ba41f1a93237c68152c0e855feca47"
+      "references/seeded-notebook.md": "9c40363af548a22cbd4cb0c1a4990274a09439278a0883227ff54848354f27ab"
     },
     "aii-run-spatial-inference": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "SKILL.md": "d175b6430023636bc6d7d866c2373eef30a3057326b1b9fcda17ba2388132fbe",
-      "references/h3-and-act.md": "102bd4b5f936f7b114850728aa622e0d5e20bb3a4000fe2f4b7637cea0e47280"
+      "references/h3-and-act.md": "6946230ee4c56c8707960d439ac526fd9416406983700136dade638d7aafe935"
     },
     "aii-trace-research-claim": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "SKILL.md": "ebc6cf84f0f18641d2b3648ebe63a5cf1ba2e332bc5e11c70d9cf6662ccd5ee1",
-      "references/upstream-receipts.md": "ebe08612b4080e6c4c2b8d6e125320cb1aceb829df8907d578a09021bae5ca6f"
+      "references/upstream-receipts.md": "5d42b6699fcf500453ee8340ae58add31da47f98ad71c4042a187e57fe713a8c"
     }
   },
   "target": "portable"

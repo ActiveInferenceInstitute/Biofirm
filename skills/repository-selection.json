@@ -1,11 +1,7 @@
 {
-  "schema": "aii-host-skill-bundle/v1",
+  "host_baseline": "8a5e8f6c893439e803e4b1ce3ce80b178f1cba6a",
   "host_repository": "ActiveInferenceInstitute/Biofirm",
-  "host_baseline": "6a6b298221ad5062f5799c996d458efb3368f727",
-  "skills_source": {
-    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
-    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
-  },
+  "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
     "aii-discrete-perception",
     "aii-reproduce-artifact",
@@ -14,9 +10,6 @@
     "aii-trace-research-claim"
   ],
   "selection": {
-    "repository": "ActiveInferenceInstitute/Biofirm",
-    "revision": "e7cf4e54e1c48da54d8c2d9fbfad44b04896a340",
-    "url": "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md",
     "direct_skills": [
       "aii-reproduce-artifact",
       "aii-run-ecological-control",
@@ -26,32 +19,39 @@
       "aii-discrete-perception",
       "aii-trace-research-claim"
     ],
+    "repository": "ActiveInferenceInstitute/Biofirm",
+    "revision": "e7cf4e54e1c48da54d8c2d9fbfad44b04896a340",
     "routes": [
       {
-        "route_id": "biofirm-synthetic-notebook",
+        "qualification": "pass",
         "revision": "e7cf4e54e1c48da54d8c2d9fbfad44b04896a340",
-        "url": "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/tests/test_notebook.py",
+        "route_id": "biofirm-synthetic-notebook",
+        "run_ids": [
+          "ecological-control"
+        ],
         "runtime": "local",
         "skills": [
           "aii-run-ecological-control"
         ],
-        "qualification": "pass",
-        "run_ids": [
-          "ecological-control"
-        ]
+        "url": "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/tests/test_notebook.py"
       },
       {
-        "route_id": "repo-881414123",
+        "qualification": "reference",
         "revision": "e7cf4e54e1c48da54d8c2d9fbfad44b04896a340",
-        "url": "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md",
+        "route_id": "repo-881414123",
+        "run_ids": [],
         "runtime": null,
         "skills": [
           "aii-reproduce-artifact",
           "aii-run-spatial-inference"
         ],
-        "qualification": "reference",
-        "run_ids": []
+        "url": "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md"
       }
-    ]
+    ],
+    "url": "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md"
+  },
+  "skills_source": {
+    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }
