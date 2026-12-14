@@ -20,3 +20,7 @@ The catalogue receipt `ecological-control` at `e7cf4e54e1c48da54d8c2d9fbfad44b04
 | Terminal controls in the same order | `0.0, 0.0, 0.0` |
 
 Use the terminal fields to describe the last recorded state and control. Use a separate transition trace with its observation, belief, action, and next state to explain why a policy chose a particular action. The compact receipt can support the former when the full trace cannot be inspected.
+
+## Account for the initial row
+
+For a horizon of 10 transitions, expect state indices 0 through 10. If the trace has just ten state rows, determine whether it omitted the initial state or stopped at step 9 before comparing terminal outcomes. Record unavailable fields explicitly and use a changed horizon as its own simulation run.
