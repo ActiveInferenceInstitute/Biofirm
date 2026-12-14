@@ -1,12 +1,14 @@
 # Biofirm
 
-Biofirm is an installable Python package for reproducible ecological control,
-bioregion research, deterministic text extraction, analysis, and auditable
-business decisions.
+Biofirm simulates how a controller responds to changes in biodiversity, soil
+moisture and water quality. Compare active inference with simple control rules
+under the same seeds, inspect the resulting beliefs and actions, or extract
+measurements from regional descriptions. The default ecosystem is synthetic.
 
 ## Documentation
 
-- [Install](#install) · [Commands](#commands) · [Configuration](#configuration) ·
+- [Install](#install) · [First simulation](#run-and-inspect-a-simulation-offline) · [Commands](#commands) · [Configuration](#configuration) ·
+  [Optional provider research](#optional-provider-research) ·
   [Generative model specification](#generative-model-specification) ·
   [Development checks](#development-checks)
 - [docs/README.md](docs/README.md) — the modular documentation hub
@@ -20,7 +22,8 @@ business decisions.
 
 ## Install
 
-Biofirm supports Python 3.12 and newer; CI tests 3.12, 3.13 and 3.14.
+Biofirm supports Python 3.12 and newer. The [test matrix](.github/workflows/ci.yml)
+specifies Python 3.12, 3.13 and 3.14.
 
 ```bash
 python -m venv .venv
@@ -29,55 +32,106 @@ python -m pip install -e ".[dev,analysis,visualization,documents]"
 biofirm validate
 ```
 
-For a hash-locked development environment, install `uv` and run
-`uv sync --frozen --all-extras`; the committed `uv.lock` covers Python 3.12 and
-newer with platform markers, and CI derives the hashed requirements export from
-it at run time rather than reading a committed copy.
-
-All offline commands use the packaged configuration unless `--config` is
-provided. Live research is the only network-enabled path and requires both an
-explicit `--live` flag and `PERPLEXITY_API_KEY` in the environment. Copy
-`.env.example` as a reminder, but never put a key in a file tracked by git.
+For development, use the locked environment instead. From the checkout root,
+run `./run.sh sync` with `uv` installed, then `source .venv/bin/activate`.
+Both installation paths above provide the command and plotting dependencies.
 
 ## Commands
+
+### Run and inspect a simulation offline
+
+Run these commands from the checkout root with the environment activated.
+The examples write under the ignored `artifacts/demo/` directory. Rerunning
+them replaces those example outputs. No provider credentials are needed.
 
 ```bash
 biofirm validate
 biofirm validate-data
-biofirm simulate --steps 25 --seed 11 --controller active-inference --output run.json
-biofirm sweep --steps 10 --seeds 1 2 3 --controller slide-rule
-biofirm compare --steps 10 --seeds 1 2 3 --controllers slide-rule random
-biofirm analyze --input run.json
-biofirm visualize --input run.json --output artifacts/trajectory.png
-biofirm parse-description --input region.txt
-biofirm business-evaluate --state state.json
-biofirm scenarios --config baseline.json --config disturbed.json --steps 10 --seeds 1 2 3
-biofirm graph --regions Bio_Perplexity/Biofirm_Regions.json
-biofirm research --live --source regions.json --persona ecologist --output artifacts/research
+biofirm simulate --steps 25 --seed 11 --controller active-inference --output artifacts/demo/run.json
+biofirm analyze --input artifacts/demo/run.json
+biofirm visualize --input artifacts/demo/run.json --output artifacts/demo/states.png
 ```
 
-`simulate` records every transition: values, observations, controls, action
-IDs, controller beliefs, variational free energy, expected free energy, policy
-distributions, metrics (including a posterior-entropy uncertainty term), and
-transition diagnostics. Variables can configure a symmetric observation
-binning (`observation_bins`, an odd number >= 3; the default 3 preserves the
-below/at/above model). Seeded runs are reproducible. New simulation artifacts
-include a schema version, configuration snapshot, configuration hash,
-controller identity, and package version. Invalid configuration, unavailable
-optional dependencies, malformed provider responses, and failed controller
-calls produce errors; they do not create empty success artifacts.
+Expect **26 records** in the analysis, including the initial state and 25
+transitions. Compare `mean_homeostatic_error` with `total_control_effort` to
+see how much control was applied alongside the average deviation from target.
+The PNG shows a TF-IDF/PCA projection of serialized states. For the actual
+trajectory, read `records` in timestep order in the [simulation document](docs/reference/io.md).
+Its `summary.mean_free_energy` averages the per-record sum of **variational**
+free energies over variables. Each record also reports **expected** free
+energy separately.
+
+Each record captures values, observations, controls, action IDs, beliefs,
+policy distributions and diagnostics. The run includes the configuration
+snapshot and hash, controller identity, seed and package version. Keep them
+with any comparison. The default three observation bins represent values
+below, at or above target. The model supports larger odd bin counts.
+
+### Compare controllers and scenarios
+
+`sweep` varies the seed for one controller. `compare` runs the same seeds for
+multiple controllers. The final command builds a graph from the checked-in
+region source.
+
+```bash
+biofirm sweep --steps 10 --seeds 1 2 3 --controller slide-rule
+biofirm compare --steps 10 --seeds 1 2 3 --controllers slide-rule random
+biofirm graph --regions Bio_Perplexity/Biofirm_Regions.json
+```
+
+To vary the ecosystem instead, use the packaged baseline and create a second
+[configuration](CONFIGURATION.md) with a distinct name and lower initial soil
+moisture. This leaves the tracked default unchanged.
+
+```bash
+mkdir -p artifacts/demo
+python - <<'PYTHON'
+import json
+from pathlib import Path
+
+variant = json.loads(Path("src/biofirm/data/ecosystem.json").read_text())
+variant["name"] = "drier-start"
+variant["variables"]["soil_moisture"]["initial"] = 30
+Path("artifacts/demo/drier.json").write_text(json.dumps(variant))
+PYTHON
+biofirm scenarios --config src/biofirm/data/ecosystem.json --config artifacts/demo/drier.json --steps 10 --seeds 1 2 3
+```
+
+`scenarios` reports results for each scenario and seed, including the final
+uncertainty estimate. The graph and scenario comparisons are descriptive.
+Assessing ecological performance requires independent observations.
+
+### Extract a range and evaluate an example state
+
+These synthetic inputs illustrate two independent operations. The policy
+consumes a numeric state for every configured variable. The extracted range
+alone does not supply that state.
+
+```bash
+mkdir -p artifacts/demo
+printf '%s\n' 'A river supports biodiversity between 40 and 80 index.' > artifacts/demo/region.txt
+printf '%s\n' '{"biodiversity":40,"soil_moisture":40,"water_quality":40}' > artifacts/demo/state.json
+biofirm parse-description --input artifacts/demo/region.txt
+biofirm business-evaluate --state artifacts/demo/state.json
+```
 
 `parse-description` keeps signed decimal and leading-decimal ranges within their
 original sentences. Extracted values retain units and original evidence
 offsets; nearest-variable attribution and near-equidistant ambiguity reporting
 are unchanged. A range cannot borrow a variable alias from another sentence.
 
-`scenarios` runs the same seeds across multiple validated ecosystem
-configurations and reports per-scenario summaries plus a final-uncertainty
-estimate, so scenario variants can be compared without asserting calibrated
-ecological performance. `graph` builds an experimental regional interaction
-graph from a region source; graph summaries and acceptance checks are
-explicitly descriptive, not validated ecological evidence.
+### Optional provider research
+
+`biofirm research --help` lists the options without contacting the provider.
+A live run transmits region data and may incur charges. Review the source
+and intended scope before supplying `--live` and setting `PERPLEXITY_API_KEY`
+in the environment. Keep credentials out of tracked files.
+
+For a live run, supply `--source` with a reviewed region file following
+[the region data format](Bio_Perplexity/Biofirm_Regions.json), choose a
+persona such as `--persona ecologist` and designate an output directory
+with `--output artifacts/research`. Each region and persona can trigger a
+separate request.
 
 Live research writes a JSON/Markdown pair for each region/persona plus a
 manifest containing integrity hashes. Every artifact records the request
@@ -95,7 +149,7 @@ acquire/prepare/execute/parse/render stages.
 
 ## Configuration
 
-The packaged JSON schema is available at `src/biofirm/data/ecosystem.json`.
+The [packaged default configuration](src/biofirm/data/ecosystem.json) is a complete example.
 Each variable declares its initial and target values, physical limits, trend,
 noise, control strength, and unit. Relationships are directed linear effects
 between variables. Validation rejects unknown fields and dependencies,
@@ -148,8 +202,10 @@ checks. Other repositories that already declare models this way:
 
 ## Development checks
 
-[`run.sh`](run.sh) is the single gate entry point; CI calls the same arms, so a
-local run and a CI run execute the same commands:
+Run [`./run.sh all`](run.sh) locally for the selected interpreter. The
+[workflow guide](.github/workflows/README.md) explains which checks the
+hosted jobs define and why local results matter. Use individual checks while
+iterating.
 
 ```bash
 ./run.sh sync        # locked environment for BIOFIRM_PYTHON (default 3.12)
