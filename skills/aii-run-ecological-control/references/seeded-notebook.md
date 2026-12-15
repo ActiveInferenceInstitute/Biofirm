@@ -24,3 +24,7 @@ Use the terminal fields to describe the last recorded state and control. Use a s
 ## Account for the initial row
 
 For a horizon of 10 transitions, expect state indices 0 through 10. If the trace has just ten state rows, determine whether it omitted the initial state or stopped at step 9 before comparing terminal outcomes. Record unavailable fields explicitly and use a changed horizon as its own simulation run.
+
+## Read a transition in causal order
+
+Record the state at time `t`, the observation available to the controller, the action at that time where present, and the next recorded state at `t + 1`. If the fixture exposes an inferred state, place it in a separate field. A terminal row can describe a final state without a following transition. Compare controller output with the preceding cue only after checking how the trace assigns its indices.
