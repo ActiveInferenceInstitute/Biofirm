@@ -12,19 +12,19 @@ Use this portable bundle to choose a procedure and record what its result suppor
 
 ## Choose a workflow
 
-- [biofirm-synthetic-notebook](https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/tests/test_notebook.py) uses `local`. Catalogue status `pass`. Recorded run IDs `ecological-control`.
-- [repo-881414123](https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md) uses `unspecified runtime`. Catalogue status `reference`. Documentary route.
+- [biofirm-synthetic-notebook](https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/tests/test_notebook.py) uses `local`. Catalog status `pass`. Recorded run IDs `ecological-control`.
+- [repo-881414123](https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md) uses `unspecified runtime`. Catalog status `reference`. Documentary route.
 
 The source links identify reviewed procedures. Check the runtime, input and revision listed by the route before using a retained check as evidence. Record a new observation separately.
 
 ## Install or refresh
 
-Use the [pinned Active Inference Skills source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/bf2042e70430b9ec5787559c7fca26b87d3c15aa) with Python 3.14 or 3.15. Set the source and destination to your checkouts. Review the dry run before installing in a project.
+Use the [pinned Active Inference Skills source](https://github.com/ActiveInferenceInstitute/aii-active-inference-skills/tree/472c77a40b751349e09583bae328e5879249ee55) with Python 3.14 or 3.15. Set the source and destination to your checkouts. Review the dry run before installing in a project.
 
 ```sh
 skills_source=/path/to/aii-active-inference-skills
 project=/path/to/agent-project
-test "$(git -C "$skills_source" rev-parse HEAD)" = "bf2042e70430b9ec5787559c7fca26b87d3c15aa" && \
+test "$(git -C "$skills_source" rev-parse HEAD)" = "472c77a40b751349e09583bae328e5879249ee55" && \
 PYTHONPATH="$skills_source/src" python3.14 -m aii_skills export \
   --target codex --out "$project" --repository ActiveInferenceInstitute/Biofirm --dry-run
 ```
