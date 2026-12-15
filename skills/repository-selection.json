@@ -1,5 +1,5 @@
 {
-  "host_baseline": "8a5e8f6c893439e803e4b1ce3ce80b178f1cba6a",
+  "host_baseline": "029cfe4cd707d91dca983287b2f0706ecee7c597",
   "host_repository": "ActiveInferenceInstitute/Biofirm",
   "schema": "aii-host-skill-bundle/v1",
   "selected_ids": [
@@ -51,7 +51,7 @@
     "url": "https://github.com/ActiveInferenceInstitute/Biofirm/blob/e7cf4e54e1c48da54d8c2d9fbfad44b04896a340/docs/guides/notebooks/README.md"
   },
   "skills_source": {
-    "commit": "bf2042e70430b9ec5787559c7fca26b87d3c15aa",
+    "commit": "472c77a40b751349e09583bae328e5879249ee55",
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills"
   }
 }

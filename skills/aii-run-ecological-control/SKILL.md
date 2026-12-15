@@ -17,7 +17,7 @@ Choose this Biofirm path to explain one transition in a synthetic ecological mod
 
 ## First check
 
-The retained `ecological-control` receipt pairs one passing notebook test with the CPU simulation at seed 7. It records 10 transitions and 11 states indexed from 0 to 10. The three initial values are 50.0 in model units, and the recorded terminal values are approximately 46.9638 for biodiversity, 48.3035 for soil moisture, and 47.0691 for water quality. These endpoint values describe the packaged simulation.
+Use seed 7 and the ten-transition CPU fixture. Return the series length and one indexed transition with its preceding state, available cue, controller output, and following state. The retained trace has 11 state records, including index 0. If an initial record is absent, report the observed indices before deciding whether a transition or only a state row is missing.
 
 ## Return a record
 
