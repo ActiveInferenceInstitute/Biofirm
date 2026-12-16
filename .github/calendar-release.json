@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/Biofirm",
+  "tag": "v2026.12.16",
+  "mode": "hatch",
+  "anchors": [
+    "README.md",
+    "src/biofirm/_version.py",
+    "pyproject.toml",
+    "uv.lock",
+    "run.sh"
+  ],
+  "rationale": "The climate controller output records package provenance, while configuration and experiment schemas have independent version contracts."
+}
