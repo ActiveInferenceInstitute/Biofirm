@@ -22,19 +22,19 @@ document.
 
 | Arm | Before | After | What it runs |
 | --- | --- | --- | --- |
-| `sync` | 0.0s | 0.1s | Lock the environment for the selected interpreter. |
+| `sync` | 0.0s | 0.2s | Lock the environment for the selected interpreter. |
 | `deps` | 0.0s | 0.0s | Verify uv.lock matches the manifests. |
-| `lint` | 1.0s | 0.2s | ruff check and ruff format --check on src tests tools. |
-| `types` | 18.0s | 1.7s | Strict mypy on src/biofirm. |
-| `test` | 74.0s | 51.7s | pytest with the 90% coverage floor (the full suite). |
-| `test-fast` | 27.0s | 32.6s | pytest without coverage and without tests/test_gnn.py. |
-| `links` | 3.0s | 2.8s | tools/verify_repository.py: relative links, source data, notebooks, credential patterns, required documents. |
-| `docs` | 1.0s | 0.6s | biofirm validate and biofirm validate-data. |
-| `bandit` | 2.0s | 1.1s | bandit on src and tools. |
-| `build` | 28.0s | 16.1s | Build sdist and wheel into dist/. |
-| `install` | 32.0s | 69.3s | Install dist/ into a clean venv and exercise the CLI outside the checkout, from the locked requirements. |
-| `secret` | 54.0s | 27.9s | gitleaks scan with a synthetic negative control. |
-| `gnn` | 5.0s | 13.3s | Pinned GNN conformance: the shared gnn.importers reader from the pinned revision, then tests/test_gnn.py. |
+| `lint` | 1.0s | 0.5s | ruff check and ruff format --check on src tests tools. |
+| `types` | 18.0s | 3.9s | Strict mypy on src/biofirm. |
+| `test` | 74.0s | 56.9s | pytest with the 90% coverage floor (the full suite). |
+| `test-fast` | 27.0s | 28.3s | pytest without coverage and without tests/test_gnn.py. |
+| `links` | 3.0s | 9.7s | tools/verify_repository.py: relative links, source data, notebooks, credential patterns, required documents. |
+| `docs` | 1.0s | 0.4s | biofirm validate and biofirm validate-data. |
+| `bandit` | 2.0s | 0.5s | bandit on src and tools. |
+| `build` | 28.0s | 9.7s | Build sdist and wheel into dist/. |
+| `install` | 32.0s | 38.3s | Install dist/ into a clean venv and exercise the CLI outside the checkout, from the locked requirements. |
+| `secret` | 54.0s | 51.3s | gitleaks scan with a synthetic negative control. |
+| `gnn` | 5.0s | 2.3s | Pinned GNN conformance: the shared gnn.importers reader from the pinned revision, then tests/test_gnn.py. |
 
 `gate` and `all` are meta arms and are not timed here: `gate` checks this
 document and `all` runs the other arms in order. `test-fast` had no CI arm
@@ -74,8 +74,8 @@ CI compares them.
 | Host | `Darwin/arm64` | `Darwin/arm64` |
 | Python | `3.12.16` | `3.12.16` |
 | uv | `0.13.7` | `0.13.13` |
-| `uv.lock` SHA-256 | not recorded | `c6583bdcf74c6a9f682f8fc5e0ce0ac83e3e58d0115d26b9f0c8bb0956f568b3` |
-| Recorded | `2026-11-12` | `2026-12-19T16:38:26-0800` |
+| `uv.lock` SHA-256 | not recorded | `b209c4517a3431d6c6c349e4262d9746b07def406c319c39cee10a7f78d89df8` |
+| Recorded | `2026-11-12` | `2026-12-19T16:42:32-0800` |
 
 ## Receipt
 
@@ -85,7 +85,7 @@ CI compares them.
   "arms": [
     {
       "arm": "sync",
-      "seconds": 0.1,
+      "seconds": 0.2,
       "status": "passed"
     },
     {
@@ -95,60 +95,60 @@ CI compares them.
     },
     {
       "arm": "lint",
-      "seconds": 0.2,
+      "seconds": 0.5,
       "status": "passed"
     },
     {
       "arm": "types",
-      "seconds": 1.7,
+      "seconds": 3.9,
       "status": "passed"
     },
     {
       "arm": "test",
       "coverage_percent": 90.91,
-      "seconds": 51.7,
+      "seconds": 56.9,
       "status": "passed",
       "tests_passed": 160
     },
     {
       "arm": "test-fast",
-      "seconds": 32.6,
+      "seconds": 28.3,
       "status": "passed",
       "tests_passed": 145
     },
     {
       "arm": "links",
-      "seconds": 2.8,
+      "seconds": 9.7,
       "status": "passed"
     },
     {
       "arm": "docs",
-      "seconds": 0.6,
+      "seconds": 0.4,
       "status": "passed"
     },
     {
       "arm": "bandit",
-      "seconds": 1.1,
+      "seconds": 0.5,
       "status": "passed"
     },
     {
       "arm": "build",
-      "seconds": 16.1,
+      "seconds": 9.7,
       "status": "passed"
     },
     {
       "arm": "install",
-      "seconds": 69.3,
+      "seconds": 38.3,
       "status": "passed"
     },
     {
       "arm": "secret",
-      "seconds": 27.9,
+      "seconds": 51.3,
       "status": "passed"
     },
     {
       "arm": "gnn",
-      "seconds": 13.3,
+      "seconds": 2.3,
       "status": "passed",
       "tests_passed": 15
     }
@@ -241,13 +241,13 @@ CI compares them.
   },
   "coverage_floor": 90,
   "environment": {
-    "lock_sha256": "c6583bdcf74c6a9f682f8fc5e0ce0ac83e3e58d0115d26b9f0c8bb0956f568b3",
+    "lock_sha256": "b209c4517a3431d6c6c349e4262d9746b07def406c319c39cee10a7f78d89df8",
     "machine": "arm64",
     "python": "3.12.16",
     "system": "Darwin",
     "uv": "0.13.13"
   },
-  "recorded": "2026-12-19T16:38:26-0800",
+  "recorded": "2026-12-19T16:42:32-0800",
   "schema": "biofirm-gate-receipt/v1"
 }
 ```
