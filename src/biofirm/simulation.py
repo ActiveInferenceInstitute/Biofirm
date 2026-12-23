@@ -349,7 +349,11 @@ def validate_result_document(document: Any) -> dict[str, Any]:
     if set(document) != top_level:
         raise ResultSchemaError("simulation result has unexpected top-level fields")
     schema_version = document.get("schema_version")
-    if isinstance(schema_version, bool) or not isinstance(schema_version, int) or schema_version != RESULT_SCHEMA_VERSION:
+    if (
+        isinstance(schema_version, bool)
+        or not isinstance(schema_version, int)
+        or schema_version != RESULT_SCHEMA_VERSION
+    ):
         raise ResultSchemaError(
             f"simulation result requires schema_version {RESULT_SCHEMA_VERSION}"
         )

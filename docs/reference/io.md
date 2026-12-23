@@ -23,11 +23,18 @@ than a truncated file.
 
 ## Simulation result document
 
-`simulate`, `sweep`, and `scenarios` (via `run_scenarios`) produce a
-`SimulationResult` serialized by `SimulationResult.to_dict()` and validated by
-`validate_result_document()` before `analyze` or `visualize` reads it.
+`simulate` produces a `SimulationResult` serialized by
+`SimulationResult.to_dict()` and validated by `validate_result_document()`
+before `analyze` or `visualize` reads it.
 
-Top-level keys (exact set, no extras):
+`sweep` (`parameter_sweep`) and `scenarios` (`run_scenarios`) do not produce a
+`SimulationResult`. `parameter_sweep` returns a list of per-seed rows, each with
+`seed`, `controller`, and the `SimulationResult.summary` fields. `run_scenarios`
+returns a report dict with `schema_version`, `steps`, `seeds`, `scenarios`,
+`controller`, and `rows`. Neither shape is accepted by
+`validate_result_document()`.
+
+The `simulate` result has these top-level keys (exact set, no extras):
 
 | Key | Meaning |
 | --- | --- |
