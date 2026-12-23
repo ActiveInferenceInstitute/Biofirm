@@ -66,6 +66,14 @@ class ActiveInferenceMatrices:
             raise MatrixValidationError("C must be a finite one-dimensional preference vector")
         if c.size != num_states:
             raise MatrixValidationError("C must contain one preference per observation state")
+        if self.A.ndim != 2 or self.A.shape[0] != self.A.shape[1]:
+            raise MatrixValidationError(f"A must be a square matrix, got shape {self.A.shape}")
+        if self.B.shape != (num_states, num_states, 3):
+            raise MatrixValidationError(
+                f"B must have shape {(num_states, num_states, 3)}, got {self.B.shape}"
+            )
+        if self.D.ndim != 1 or self.D.size != num_states:
+            raise MatrixValidationError(f"D must have shape ({num_states},), got {self.D.shape}")
         return self
 
 
