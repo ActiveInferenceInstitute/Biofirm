@@ -109,6 +109,8 @@ def test_result_document_contains_identity_and_rejects_tampering() -> None:
 
     with pytest.raises(ResultSchemaError, match="top-level fields"):
         validate_result_document({**document, "extra": True})
+    with pytest.raises(ResultSchemaError, match="schema_version"):
+        validate_result_document({**document, "schema_version": True})
     changed_record["records"][0]["unexpected"] = True
     with pytest.raises(ResultSchemaError, match="unexpected fields"):
         validate_result_document(changed_record)
