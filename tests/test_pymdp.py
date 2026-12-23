@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 from biofirm.pymdp import (
+    ActiveInferenceMatrices,
     MatrixValidationError,
     build_active_inference_matrices,
     validate_probability_matrix,
@@ -42,6 +43,19 @@ def test_probability_validation_rejects_bad_shapes_and_preferences() -> None:
         from biofirm.pymdp import ActiveInferenceMatrices
 
         ActiveInferenceMatrices(np.eye(3), np.eye(3), np.zeros((3, 1)), np.ones(3) / 3)
+
+
+def test_matrix_shapes_are_validated() -> None:
+    with pytest.raises(MatrixValidationError, match="square"):
+        ActiveInferenceMatrices(
+            np.array([[1.0], [0.0], [0.0]]), np.eye(3), np.full(3, 1 / 3), np.full(3, 1 / 3)
+        )
+    with pytest.raises(MatrixValidationError, match="B must have shape"):
+        ActiveInferenceMatrices(np.eye(3), np.eye(3), np.full(3, 1 / 3), np.full(3, 1 / 3))
+    with pytest.raises(MatrixValidationError, match="D must have shape"):
+        ActiveInferenceMatrices(
+            np.eye(3), np.full((3, 3, 3), 1 / 3), np.full(3, 1 / 3), np.array([0.5, 0.5])
+        )
 
 
 def test_generalized_observation_bin_matrices_are_valid() -> None:
