@@ -71,7 +71,12 @@ class SurpriseTracker:
 
 
 def homeostatic_free_energy(values: Mapping[str, float], config: BiofirmConfig) -> float:
-    """Compute squared normalized deviation from configured ecological targets."""
+    """Return half the sum of squared deviations from target, in units of each span.
+
+    Each span is the configured maximum minus minimum. This dimensionless
+    penalty is not a log density, a SurpriseTracker score, or the controller's
+    variational or expected free energy.
+    """
 
     if set(values) != set(config.variables):
         missing = sorted(set(config.variables) - set(values))

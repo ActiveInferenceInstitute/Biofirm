@@ -1,14 +1,49 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
 import pytest
 
 from biofirm.analysis import ShapleyAllocator, SurpriseTracker, TokenLedger, homeostatic_free_energy
 from biofirm.config import load_config
 
 
-def test_free_energy_and_surprise_are_numeric() -> None:
+def test_homeostatic_penalty_is_zero_at_targets() -> None:
     config = load_config()
-    assert homeostatic_free_energy({name: 50.0 for name in config.variables}, config) == 0.0
+    values = {name: variable.target for name, variable in config.variables.items()}
+    assert homeostatic_free_energy(values, config) == 0.0
+
+
+def test_homeostatic_penalty_requires_consistent_units() -> None:
+    config = load_config()
+    values = {name: variable.target for name, variable in config.variables.items()}
+    values.update(biodiversity=25.0, soil_moisture=75.0)
+    baseline = homeostatic_free_energy(values, config)
+    assert baseline == pytest.approx(0.0625)
+
+    # Convert only soil moisture from percent to fraction; biodiversity still contributes.
+    moisture = config.variables["soil_moisture"]
+    scale = 0.01
+    fraction = replace(
+        moisture,
+        initial=scale * moisture.initial,
+        target=scale * moisture.target,
+        minimum=scale * moisture.minimum,
+        maximum=scale * moisture.maximum,
+        trend=scale * moisture.trend,
+        noise=scale * moisture.noise,
+        control_strength=scale * moisture.control_strength,
+        unit="fraction",
+    )
+    converted_config = replace(config, variables={**config.variables, "soil_moisture": fraction})
+    converted_values = {**values, "soil_moisture": scale * values["soil_moisture"]}
+    assert homeostatic_free_energy(converted_values, converted_config) == pytest.approx(baseline)
+
+    # Converting just the measurement instead leaves the target and span in percent.
+    assert homeostatic_free_energy(converted_values, config) == pytest.approx(0.152528125)
+
+
+def test_surprise_is_numeric() -> None:
     tracker = SurpriseTracker(0.0, 1.0, 0.0)
     observation = tracker.update(2.0)
     assert observation.empirical_surprise == 2.0

@@ -43,6 +43,39 @@ Each key under `variables` is the variable name; the value is an object:
 | `unit` | string | no | `"index"` | Human-readable unit, recorded in artifacts. |
 | `aliases` | array of strings | no | `[]` | Alternative names accepted when parsing bioregion text. Must be unique (case-insensitive) and must not repeat the variable name. |
 
+### Synthetic homeostatic penalty
+
+The analysis helper `homeostatic_free_energy` computes a dimensionless penalty
+for a supplied state:
+
+```text
+0.5 * sum(((value - target) / (maximum - minimum)) ** 2 for each variable)
+```
+
+The penalty is zero at the configured targets. Converting a variable's value,
+target, and both bounds by the same positive scale leaves its contribution
+unchanged. Converting just the value mixes units and can change the penalty.
+The bounds set a scale, not a measured uncertainty.
+
+A probabilistic interpretation would require a model, for example independent
+Gaussian variables centered at their targets with standard deviations equal
+to their configured spans. On the real line the penalty would then be the
+quadratic part of the negative log density; the full expression also needs
+`sum(log(span * sqrt(2 * pi)))` in the chosen units. A model restricted to the
+configured bounds would instead need normalization over those bounds. The
+helper makes none of these assumptions and does not estimate ecological risk.
+
+`SurpriseTracker` reports separate quadratic scores: empirical surprise
+compares an observation to the running mean *before* the update, and
+preference surprise compares it to a fixed preference with a configurable
+weight. Both use the tracker's configured variance, not the variable spans.
+
+Neither analysis helper defines the simulation's `metrics.homeostatic_score`
+(`max(0, 1 - homeostatic_error)`, with error the mean absolute normalized
+deviation). In [simulation reports](docs/reference/io.md), `summary.mean_free_energy`
+averages the per-record sums of variational free energy; expected free energy
+is reported separately per record. Neither is this quadratic penalty.
+
 ## Relationship definition
 
 Each key under `relationships` is a target variable; the value is an object:
