@@ -36,7 +36,7 @@ The canonical pin file is
 
 - Repository: `ActiveInferenceInstitute/Generalized_Notation_Notation`
 - Tag: `v6.0.0`
-- Revision: `574a43ed25670d52e1e6c0a8418ab25cb2f47041`
+- Revision: `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`
 - Schema: `gnn-importer-pin/v1`
 - Specification files: `models/biofirm_ecosystem_variable.gnn.md`
 
