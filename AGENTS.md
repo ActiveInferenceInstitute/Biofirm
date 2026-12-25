@@ -108,7 +108,7 @@ Generated or derived artefacts are never committed:
   other fails the suite. See [models/AGENTS.md](models/AGENTS.md).
 - [.github/gnn-pin.json](.github/gnn-pin.json) is the canonical pin file (schema
   `gnn-importer-pin/v1`) and records tag `v6.0.0` at revision
-  `574a43ed25670d52e1e6c0a8418ab25cb2f47041`. The shared `gnn.importers` reader
+  `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`. The shared `gnn.importers` reader
   in `./run.sh gnn` validates it; `./run.sh gnn` also fails when the tag does
   not dereference to the recorded revision.
 - [.gitleaksignore](.gitleaksignore) holds exact historical findings only. CI

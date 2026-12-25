@@ -67,7 +67,7 @@ The gate runs the shared reader and `tests/test_gnn.py` against a clean export
 of the recorded revision. See the [GNN job and source contract](../.github/GNN.md)
 for checkout selection and validation scope. For new integrations,
 start from the upstream [Framework Integration
-Guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/574a43ed25670d52e1e6c0a8418ab25cb2f47041/docs/gnn/integration/framework_integration_guide.md)
+Guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/fe5f9cc0d717e71e3855e0029843da4cc98ef3d4/docs/gnn/integration/framework_integration_guide.md)
 and the [downstream adoption
 guide](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/blob/1f3abb56e25886dfa6ddc49c76af7b723941485a/docs/gnn/integration/downstream_adoption.md).
 

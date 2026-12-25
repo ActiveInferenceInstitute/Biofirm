@@ -9,7 +9,7 @@ GitHub and CI configuration for this repository. No application code lives here.
   workflow does not run; a local `./run.sh all` is the evidence.
 - [gnn-pin.json](gnn-pin.json) — the canonical Generalized Notation Notation
   parser pin (schema `gnn-importer-pin/v1`), tag `v6.0.0` at commit
-  `574a43ed25670d52e1e6c0a8418ab25cb2f47041`.
+  `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`.
 - [GNN.md](GNN.md) — what `gnn conformance (pinned)` parses and does not cover.
 - [dependabot.yml](dependabot.yml) — monthly `uv` updates and weekly grouped
   GitHub Actions updates.
