@@ -81,8 +81,33 @@ def test_descriptive_summary_is_experimental_only() -> None:
     assert summary["experimental"] is True
     assert summary["node_count"] == 3
     assert summary["edge_count"] == 1
+    assert summary["unique_undirected_pairs"] == 1
     assert summary["average_out_degree"] == pytest.approx(1 / 3)
     assert any("not validated ecological evidence" in note for note in summary["notes"])
+
+
+def test_summary_counts_repeated_and_reciprocal_edges_as_one_pair() -> None:
+    graph = empty_regional_graph("test-graph", _nodes())
+    assert descriptive_summary(graph)["unique_undirected_pairs"] == 0
+    for source, target in [
+        ("ME-AND", "ME-ARO"),
+        ("ME-ARO", "ME-AND"),
+        ("ME-AND", "ME-ARO"),
+        ("NH-BEL", "ME-AND"),
+    ]:
+        graph = with_candidate_edge(
+            graph,
+            source=source,
+            target=target,
+            weight=0.5,
+            kind="k",
+            uncertainty=0.1,
+            provenance="p",
+        )
+    summary = descriptive_summary(graph)
+    assert summary["unique_undirected_pairs"] == 2
+    assert summary["edge_count"] == 4
+    assert summary["average_out_degree"] == pytest.approx(4 / 3)
 
 
 def test_acceptance_report_enforces_thresholds() -> None:

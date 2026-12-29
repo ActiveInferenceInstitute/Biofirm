@@ -52,6 +52,14 @@ metrics (including a `posterior_entropy` uncertainty term derived from
 controller beliefs), and the individual transition terms. A failure in matrix
 operations or controller inference is surfaced with variable context.
 
+For each variable, Biofirm converts PyMDP's negative expected free energy to
+`expected_free_energy` by negating it once in policy order. With the default
+uniform policy prior and unit precision, the posterior is
+`softmax(-expected_free_energy)`. Action selection still uses that posterior.
+The summary's `mean_free_energy` uses only variational free energy. See the
+[artifact convention](docs/reference/io.md#expected-free-energy) before
+comparing historical runs.
+
 ## Other controllers
 
 The proportional slide-rule controller computes bounded error feedback with
@@ -66,7 +74,8 @@ biofirm validate
 biofirm simulate --steps 20 --seed 7 --controller active-inference --output run.json
 ```
 
-The same configuration, seed, and controller produce the same JSON history.
+For a fixed package and runtime version, the same configuration, seed and
+controller produce the same JSON history.
 Runtime files are written only when an output path is explicitly supplied.
 
 Serialized simulation results use schema version `1` and include the canonical

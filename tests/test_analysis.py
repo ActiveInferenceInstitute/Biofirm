@@ -72,6 +72,14 @@ def test_token_ledger_conserves_and_accounts_non_uniform_allocation() -> None:
     assert entry.reserve == 10
     assert entry.requested == 90
     assert entry.allocated == 90
+    assert entry.requested + entry.reserve == ledger.total_tokens
+    assert entry.allocated == entry.requested
+    assert entry.remainder == 1.0  # The quotas were 67.5 and 22.5.
+
+    # The first round's reserve stays unavailable in subsequent rounds.
+    ledger.allocate({"a": 1.0})
+    second = ledger.entries[1]
+    assert second.requested == second.reserve == second.allocated == 0
 
 
 def test_empirical_surprise_uses_pre_update_prior() -> None:

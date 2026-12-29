@@ -128,16 +128,13 @@ def summarize_records(records: Iterable[Mapping[str, object]]) -> dict[str, floa
 class TokenLedgerEntry:
     """One allocation round's auditable accounting.
 
-    Fields describe the requested, reserved, allocated, and remainder
-    quantities precisely:
+    The opening balance excludes all previous allocations and reserves.
+    This round's ``reserve`` is the opening balance times the reserve rate,
+    rounded down to whole tokens. The distributable amount, ``requested``,
+    equals the opening balance minus this round's ``reserve``.
 
-    - ``requested``: whole tokens made available for allocation this round
-      (the remaining budget after previously allocated and reserved tokens).
-    - ``reserved``: whole tokens withheld as reserve this round.
-    - ``allocated``: whole tokens actually granted across recipients.
-    - ``remainder``: the whole-token remainder that the largest-remainder rule
-      distributes as one extra token per the largest fractional remainder(s)
-      before the round is finalized.
+    ``allocated`` counts all tokens granted, including the ``remainder`` tokens
+    awarded to recipients with the largest fractional parts of their quotas.
     """
 
     coalition: tuple[str, ...]

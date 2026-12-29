@@ -63,7 +63,23 @@ match effective signed control using the `1e-12` hold threshold, including zero
 and near-zero strengths. Artifact keys and schema version remain unchanged.
 Retain rejected historical documents as evidence; do not rewrite them to pass.
 
-Use it as:
+### Expected free energy
+
+Starting with Biofirm `2026.12.29`, the built-in active-inference controller
+records expected free energy (EFE) in the same order as `policy_distributions`.
+With the default uniform policy prior, lower EFE gives higher probability.
+The initial record has empty policy and EFE arrays. The summary's
+`mean_free_energy` averages per-record sums of variational free energy,
+including the initial zeros.
+
+Schema version `1` alone cannot identify the sign convention. The
+`2026.12.16` writer at commit `a9a0969d5a0c` stored PyMDP's **negative**
+EFE in `expected_free_energy`. Check `package_version`, controller and source
+revision before comparing runs. For a confirmed affected run, negate only
+that field in a derived analysis and retain the original artifact. Validation
+checks the structure and finite values without converting historical records.
+
+### Example
 
 ```bash
 biofirm simulate --steps 25 --seed 11 --controller active-inference --output run.json

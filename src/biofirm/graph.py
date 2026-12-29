@@ -176,12 +176,10 @@ def descriptive_summary(graph: RegionalGraph) -> dict[str, Any]:
     """Return a descriptive-only summary (never a validated ecological claim)."""
     node_ids = list(graph.nodes)
     out_degree = {node_id: 0 for node_id in node_ids}
+    undirected_pairs: set[frozenset[str]] = set()
     for edge in graph.edges:
         out_degree[edge.source] = out_degree.get(edge.source, 0) + 1
-    undirected_pairs: set[tuple[str, str]] = set()
-    for edge in graph.edges:
-        undirected_pairs.add((edge.source, edge.target))
-        undirected_pairs.add((edge.target, edge.source))
+        undirected_pairs.add(frozenset((edge.source, edge.target)))
     return {
         "label": graph.label,
         "experimental": True,
