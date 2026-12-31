@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # Biofirm gate — the only entry point for this repository's checks.
 #
-# `.github/workflows/ci.yml` runs these arms and nothing else, so a local green
-# run and a CI green run execute the same commands. Every arm is independent and
-# calls one command; no arm repeats another arm's work.
+# The CI jobs select arms from this script. The local all command also runs
+# test-fast, which repeats a subset of the full suite without coverage.
 #
 #   ./run.sh sync       Lock the environment for the selected interpreter.
 #   ./run.sh deps       Verify uv.lock matches the manifests.
@@ -14,6 +13,7 @@
 #   ./run.sh links      tools/verify_repository.py: relative links, source data,
 #                       notebooks, credential patterns, required documents.
 #   ./run.sh docs       biofirm validate and biofirm validate-data.
+#   ./run.sh gate       Check the recorded arm list and uv.lock digest.
 #   ./run.sh bandit     bandit on src and tools.
 #   ./run.sh build      Build sdist and wheel into dist/.
 #   ./run.sh install    Install dist/ into a clean venv and exercise the CLI
@@ -21,8 +21,7 @@
 #   ./run.sh secret     gitleaks scan with a synthetic negative control.
 #   ./run.sh gnn        Pinned GNN conformance: the shared gnn.importers reader
 #                       from the pinned revision, then tests/test_gnn.py.
-#   ./run.sh gate       Check docs/gate.md matches this arm list and environment.
-#   ./run.sh all        Every arm above, in CI order.
+#   ./run.sh all        Run every arm once in the order printed by ./run.sh list.
 #
 # Environment:
 #   BIOFIRM_PYTHON  Interpreter used for `sync`, `install` and the GNN runtime
@@ -57,7 +56,7 @@ PIN_FILE=".github/gnn-pin.json"
 GNN_UPSTREAM="https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation.git"
 GNN_DEPENDENCIES=(numpy defusedxml psutil)
 ARMS=(
-    sync deps lint types test test-fast links docs bandit build install secret gnn gate
+    sync deps lint types test test-fast links docs gate bandit build install secret gnn
 )
 CLEANUP=()
 
@@ -323,7 +322,7 @@ arm_gate() {
 
 arm_all() {
     local arm
-    for arm in sync deps lint types test links docs gate bandit build install secret gnn; do
+    for arm in "${ARMS[@]}"; do
         printf '\n=== %s ===\n' "$arm"
         "arm_${arm//-/_}"
     done

@@ -30,6 +30,13 @@ RESULT_SCHEMA_VERSION = 1
 
 @dataclass(frozen=True)
 class TransitionRecord:
+    """One state and the decision that led to it.
+
+    For active inference, ``expected_free_energy`` holds lower-is-better EFE
+    in the order of ``policy_distributions``. The run summary averages sums
+    of ``variational_free_energy`` instead.
+    """
+
     timestep: int
     values: Mapping[str, float]
     observations: Mapping[str, int]

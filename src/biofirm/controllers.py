@@ -192,7 +192,7 @@ class ActiveInferenceController:
             try:
                 observation_array = self._jnp.asarray([observation], dtype=self._jnp.int32)
                 qs, info = agent.infer_states([observation_array], agent.D, return_info=True)
-                q_pi, expected = agent.infer_policies(qs)
+                q_pi, neg_efe = agent.infer_policies(qs)
                 q_pi_np = np.asarray(q_pi).reshape(-1)
                 if self.config.controller.stochastic:
                     self._jax_key, action_key = self._jax.random.split(self._jax_key)
@@ -208,7 +208,8 @@ class ActiveInferenceController:
                 action_ids[name] = _action_for_control(controls[name])
                 beliefs[name] = tuple(float(item) for item in belief)
                 vfes[name] = vfe
-                efes[name] = tuple(float(item) for item in np.asarray(expected).reshape(-1))
+                # PyMDP returns -EFE. Report lower-is-better EFE in the same policy order.
+                efes[name] = tuple(-float(item) for item in np.asarray(neg_efe).reshape(-1))
                 policies[name] = tuple(float(item) for item in q_pi_np)
             except Exception as exc:  # add context without replacing the real decision
                 raise ControllerError(f"active-inference failed for variable {name!r}") from exc

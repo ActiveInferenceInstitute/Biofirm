@@ -58,8 +58,10 @@ see how much control was applied alongside the average deviation from target.
 The PNG shows a TF-IDF/PCA projection of serialized states. For the actual
 trajectory, read `records` in timestep order in the [simulation document](docs/reference/io.md).
 Its `summary.mean_free_energy` averages the per-record sum of **variational**
-free energies over variables. Each record also reports **expected** free
-energy separately.
+free energies over variables. Active-inference transitions report **expected**
+free energy separately for each policy. Lower values are preferred under the
+default uniform policy prior. Check the [writer version and sign convention](docs/reference/io.md#expected-free-energy)
+before comparing saved runs.
 
 Each record captures values, observations, controls, action IDs, beliefs,
 policy distributions and diagnostics. The run includes the configuration
@@ -216,10 +218,11 @@ iterating.
 ./run.sh links       # tools/verify_repository.py (relative links, data, credentials)
 ./run.sh docs        # biofirm validate + biofirm validate-data
 ./run.sh gnn         # shared importer reader + pinned parser conformance
-./run.sh all         # every arm, in CI order
+./run.sh all         # every listed arm, including test-fast
 ```
 
-`./run.sh list` prints the arms and `./run.sh --help` the full table. Measured
+`./run.sh list` prints the local execution order and `./run.sh --help` the full
+table. CI uses the full `test` arm and omits the separate `test-fast` run. Measured
 wall times, the test count and the coverage total are in
 [docs/gate.md](docs/gate.md), which [`tools/gate_report.py`](tools/gate_report.py)
 refreshes from a real run; do not hand-edit those numbers.

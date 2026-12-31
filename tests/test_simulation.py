@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 
+from biofirm import __version__
 from biofirm.config import BiofirmConfig, load_config
 from biofirm.controllers import (
     ActiveInferenceController,
@@ -54,6 +55,33 @@ def test_all_controller_types_make_real_decisions() -> None:
     assert set(random_decision.controls) == set(config.variables)
     assert set(active_decision.beliefs) == set(config.variables)
     assert all(len(belief) == 3 for belief in active_decision.beliefs.values())
+
+
+def test_active_inference_records_lower_is_better_expected_free_energy(tmp_path: Path) -> None:
+    raw = load_config().to_dict()
+    raw["variables"]["biodiversity"]["initial"] = 0.0
+    raw["variables"]["water_quality"]["initial"] = 100.0
+    result = simulate(
+        BiofirmConfig.from_dict(raw), steps=1, seed=3, controller_name="active-inference"
+    )
+    path = write_result(result, tmp_path / "policy.json")
+    document = json.loads(path.read_text(encoding="utf-8"))
+    assert document["package_version"] == __version__
+    initial, step = document["records"]
+    assert all(values == [] for values in initial["expected_free_energy"].values())
+    for name, probabilities in step["policy_distributions"].items():
+        efe = step["expected_free_energy"][name]
+        assert efe == list(result.records[1].expected_free_energy[name])
+        assert len(efe) == len(probabilities) == 3
+        assert min(efe) < max(efe)
+        # PyMDP's default uniform policy prior and unit precision give q = softmax(-EFE).
+        weights = [math.exp(-value) for value in efe]
+        assert probabilities == pytest.approx([weight / sum(weights) for weight in weights])
+        assert probabilities.index(max(probabilities)) == efe.index(min(efe))
+        assert step["action_ids"][name] == probabilities.index(max(probabilities))
+    assert document["summary"]["mean_free_energy"] == pytest.approx(
+        sum(step["variational_free_energy"].values()) / 2
+    )
 
 
 def test_relationship_and_trend_effects_are_recorded() -> None:
